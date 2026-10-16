@@ -22,10 +22,10 @@ def parse_user_command(command_input):
 if __name__ == "__main__": 
     try:
         fuzzer_data = sys.stdin.read().strip()
-        if not fuzzer.data:
+        if not fuzzer_data:
             sys.exit(0)
 
-        parse_user_command(fuzzer.data)
+        parse_user_command(fuzzer_data)
 
     except Exception as e: 
         if isinstance(e, AssertionError):
