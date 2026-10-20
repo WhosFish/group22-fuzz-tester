@@ -28,3 +28,4 @@ def generate_report(target_program, input_data, iteration, failure_type, exit_co
         json.dump(data, f, indent=4)
 
     return report_entry
+#Kaya - Results and Reporting
