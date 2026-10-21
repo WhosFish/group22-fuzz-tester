@@ -113,11 +113,6 @@ class TestFailureDetector(unittest.TestCase):
         self.assertEqual(detect_failure(1, True), "TIMEOUT")
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
-
 # Kaya Smith - Reporting Tests
 class TestFuzzerReporting(unittest.TestCase):
 

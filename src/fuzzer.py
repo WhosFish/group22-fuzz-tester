@@ -13,6 +13,7 @@ from src.mutator import mutate
 from src.executor import execute_target
 from src.detector import detect_failure
 from src.reporter import generate_report
+from samples.seed_input import TARGET_SEEDS
 
 
 def run_fuzzer(target_path, seed_input=b"25", iterations=100, timeout=3, target_args=None, report_filename="results/fuzzer_report.json"):
@@ -44,17 +45,17 @@ def run_fuzzer(target_path, seed_input=b"25", iterations=100, timeout=3, target_
             execution["timed_out"]
         )
 
-        report = generate_report(
-            target_program=target_path,
-            input_data=test_input,
-            iteration=iteration,
-            failure_type=failure_type,
-            exit_code=execution["exit_code"],
-            error_output=execution["stderr"],
-            filename=report_filename
-        )
-
-        results.append(report)
+        if failure_type != "NORMAL":
+            report = generate_report(
+                target_program=target_path,
+                input_data=test_input,
+                iteration=iteration,
+                failure_type=failure_type,
+                exit_code=execution["exit_code"],
+                error_output=execution["stderr"],
+                filename="fuzzer_report.json"
+            )
+            results.append(report)
 
         print(
             f"Iteration {iteration}: "
@@ -66,9 +67,12 @@ def run_fuzzer(target_path, seed_input=b"25", iterations=100, timeout=3, target_
 
 
 if __name__ == "__main__":
-    run_fuzzer(
-        target_path="targets/input_validation.py",
-        seed_input=b"25",
-        iterations=10,
-        timeout=3
+    for target_path, seed in TARGET_SEEDS.items():
+        print(f"\n--- Fuzzing {target_path} ---")
+    
+        run_fuzzer(
+            target_path=target_path,
+            seed_input=seed,
+            iterations=10,
+            timeout=3
     )
