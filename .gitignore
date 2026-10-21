@@ -3,6 +3,7 @@ __pycache__/
 *.pyc
 
 # Generated fuzzing reports
+results/*.json
 fuzzer_report.json
 
 # Temporary files
