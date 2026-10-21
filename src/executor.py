@@ -1,4 +1,4 @@
-# PERSON 2 - Target Program Execution
+# Vivian Brockman - Target Program Execution
 
 
 import subprocess
@@ -11,12 +11,14 @@ def execute_target(target_path, test_input, timeout=3):
     """
     try:
         result = subprocess.run(
-            [sys.executable, target_path],
-            input=test_input,
-            capture_output=True,
-            text=True,
-            timeout=timeout
-        )
+    [sys.executable, target_path],
+    input=test_input,
+    capture_output=True,
+    text=True,
+    encoding="utf-8",
+    errors="replace",
+    timeout=timeout
+)
 
         return {
             "exit_code": result.returncode,
