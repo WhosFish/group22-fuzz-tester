@@ -119,7 +119,7 @@ if __name__ == "__main__":
 
 
 # Kaya Smith - Reporting Tests
-class TestFuzzerReporting(unittest.Testcase):
+class TestFuzzerReporting(unittest.TestCase):
 
     def setUp(self):
         self.test_filename = "test_fuzzer_report.json"
@@ -147,7 +147,7 @@ class TestFuzzerReporting(unittest.Testcase):
         self.assertEqual(saved_data[0]["input_data"], "DDD")
         self.assertEqual(saved_data[0]["iteration"], 5)
         self.assertEqual(saved_data[0]["failure_type"], "CRASH")
-        self.assertEqual(saved_data[0]["eixt_code"], 1)
+        self.assertEqual(saved_data[0]["exit_code"], 1)
 
     def tearDown(self):
         if os.path.exists(self.test_filename):
