@@ -5,20 +5,26 @@ import subprocess
 import sys
 
 
-def execute_target(target_path, test_input, timeout=3):
+def execute_target(target_path, test_input, timeout=3, target_args=None):
     """
     Run a Python target program and collect its results.
     """
+
+    command = [sys.executable, target_path]
+
+    if target_args:
+        command.extend(target_args)
+
     try:
         result = subprocess.run(
-    [sys.executable, target_path],
-    input=test_input,
-    capture_output=True,
-    text=True,
-    encoding="utf-8",
-    errors="replace",
-    timeout=timeout
-)
+            command,
+            input=test_input,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=timeout
+        )
 
         return {
             "exit_code": result.returncode,
