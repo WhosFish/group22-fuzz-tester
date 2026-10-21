@@ -69,10 +69,15 @@ def run_fuzzer(target_path, seed_input=b"25", iterations=100, timeout=3, target_
 if __name__ == "__main__":
     for target_path, seed in TARGET_SEEDS.items():
         print(f"\n--- Fuzzing {target_path} ---")
+
+        target_args = (
+            ["--slow"] if target_path == "targets/DOS.py" else None
+        )
     
         run_fuzzer(
             target_path=target_path,
             seed_input=seed,
             iterations=10,
-            timeout=3
-    )
+            timeout=3,
+            target_args=target_args
+        )
