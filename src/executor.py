@@ -1,1 +1,50 @@
 # PERSON 2 - Target Program Execution
+
+
+import subprocess
+import sys
+
+
+def execute_target(target_path, test_input, timeout=3):
+    """
+    Run a Python target program and collect its results.
+    """
+    try:
+        result = subprocess.run(
+            [sys.executable, target_path],
+            input=test_input,
+            capture_output=True,
+            text=True,
+            timeout=timeout
+        )
+
+        return {
+            "exit_code": result.returncode,
+            "stdout": result.stdout,
+            "stderr": result.stderr,
+            "timed_out": False
+        }
+
+    except subprocess.TimeoutExpired as error:
+        return {
+            "exit_code": None,
+            "stdout": (
+                error.stdout.decode(errors="replace")
+                if isinstance(error.stdout, bytes)
+                else (error.stdout or "")
+            ),
+            "stderr": (
+                error.stderr.decode(errors="replace")
+                if isinstance(error.stderr, bytes)
+                else (error.stderr or "")
+            ),
+            "timed_out": True
+        }
+
+    except OSError as error:
+        return {
+            "exit_code": None,
+            "stdout": "",
+            "stderr": str(error),
+            "timed_out": False
+        }
