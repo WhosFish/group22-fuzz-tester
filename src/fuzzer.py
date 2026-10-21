@@ -1,6 +1,7 @@
-# Vivian Brockman - Main Fuzzer Integration
-
 # Main Fuzzer - Component Integration
+
+
+# Vivian Brockman - Main Fuzzer Integration
 
 import sys
 from pathlib import Path
@@ -14,7 +15,7 @@ from src.detector import detect_failure
 from src.reporter import generate_report
 
 
-def run_fuzzer(target_path, seed_input=b"25", iterations=100, timeout=3):
+def run_fuzzer(target_path, seed_input=b"25", iterations=100, timeout=3, target_args=None, report_filename="results/fuzzer_report.json"):
     """Mutate inputs, execute a target, and report the results."""
 
     if not isinstance(seed_input, bytes):
@@ -34,7 +35,8 @@ def run_fuzzer(target_path, seed_input=b"25", iterations=100, timeout=3):
         execution = execute_target(
             target_path,
             test_input,
-            timeout=timeout
+            timeout=timeout,
+            target_args=target_args
         )
 
         failure_type = detect_failure(
@@ -49,7 +51,7 @@ def run_fuzzer(target_path, seed_input=b"25", iterations=100, timeout=3):
             failure_type=failure_type,
             exit_code=execution["exit_code"],
             error_output=execution["stderr"],
-            filename="fuzzer_report.json"
+            filename=report_filename
         )
 
         results.append(report)
