@@ -6,7 +6,7 @@ import json
 from src.detector import detect_failure
 from src.reporter import generate_report
 
-# PERSON 1
+# Yan Tong
 
 import subprocess
 import sys
