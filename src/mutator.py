@@ -1,4 +1,4 @@
-# PERSON 1 - Input Mutation
+# Yan Tong - Input Mutation
 
 import random
 
