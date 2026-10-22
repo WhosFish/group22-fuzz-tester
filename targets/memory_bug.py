@@ -1,4 +1,4 @@
-# PERSON 1 - Intentionally Vulnerable Test Program
+# Yan Tong - Intentionally Vulnerable Test Program
 
 import sys
 
